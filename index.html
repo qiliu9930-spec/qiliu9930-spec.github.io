@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>港大飯堂傳奇 · HKU Canteen</title>
+<style>*{margin:0}body{display:grid;place-items:center;background:#123d39;height:100dvh}canvas{width:min(100vw,160dvh);height:auto;touch-action:none;user-select:none;cursor:pointer}</style>
+<canvas width="2160" height="1350" aria-label="港大飯堂傳奇，按顧客的餐牌備餐，點客人交餐"></canvas>
+<script>
+// Load classic scripts in dependency order, including when opened via file://.
+const scriptsToLoad=["locale.js", "art.js", "menu.js", "kitchen.js", "vendor/component-emitter/index.js", "shift.js", "sound.js", "campus.js", "vendor/lucide/icons.js", "rush.js", "game.js"]
+function loadGameScript(index=0,retries=2){
+ if(index===scriptsToLoad.length)return
+ const script=document.createElement('script')
+ script.src=scriptsToLoad[index]
+ script.onload=()=>loadGameScript(index+1)
+ script.onerror=()=>{
+  if(retries)return setTimeout(()=>loadGameScript(index,retries-1),180)
+  const retry=document.createElement('button')
+  retry.textContent=typeof localize==='function'?localize('無法載入 '+scriptsToLoad[index]+'，點此重新載入'):'重新載入 / Retry'
+  retry.onclick=()=>location.reload()
+  document.querySelector('canvas').replaceWith(retry)
+ }
+ document.head.appendChild(script)
+}
+loadGameScript()
+</script></html>
